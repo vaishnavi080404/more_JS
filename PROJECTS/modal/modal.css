@@ -1,0 +1,330 @@
+/* modal.css */
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body, html {
+  height: 100%;
+  background: #121212;
+  color: #f0f0f0;
+}
+
+/* Wrapper to center card */
+.wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+/* Background circles */
+.circle1, .circle2 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+  animation: float 6s ease-in-out infinite;
+}
+
+.circle1 {
+  width: 280px;
+  height: 280px;
+  background: #7f5af0; /* bright purple */
+  top: -2%;
+  left: -5%;
+  animation-delay: 0s;
+}
+
+.circle2 {
+  width: 360px;
+  height: 360px;
+  background: #ff6f91; /* coral pink */
+  bottom: 15%;
+  right: 5%;
+  animation-delay: 3s;
+}
+
+/* Float animation for circles */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-15px) translateX(10px);
+  }
+}
+
+/* Card styles */
+.card {
+  background: linear-gradient(145deg, #222222, #2e2e2e);
+  border-radius: 20px;
+  box-shadow:
+    10px 10px 30px #0b0b0b,
+    -10px -10px 30px #3c3c3c;
+  width: 450px;
+  max-width: 90vw;
+  padding: 2rem 2.5rem;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card-wrapper > div {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Profile image placeholder */
+.card-wrapper div:first-child {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7f5af0, #ff6f91);
+  box-shadow: 0 4px 12px rgba(127, 90, 240, 0.6);
+  /* Placeholder for image */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  user-select: none;
+}
+img {
+    border-radius: 50%;
+}
+
+/* Name and username */
+.Name h2 {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #f0f0f0;
+}
+
+.userName h2 {
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: #bbb;
+  letter-spacing: 2px;
+}
+
+/* Buttons container */
+.bottom-grp {
+  display: flex;
+  justify-content: center; /* center the buttons */
+  gap: 20px; /* fixed equal space between buttons */
+  margin-top: 2rem;
+}
+
+/* Buttons */
+.btn-card {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  user-select: none;
+}
+
+.btn-share {
+  background: #7f5af0;
+  color: white;
+}
+
+.btn-share:hover {
+  background: #6938f5;
+  box-shadow: 0 6px 20px #7f5af0;
+}
+
+.btn-follow {
+  background: transparent;
+  border: 2px solid #7f5af0;
+  color: #7f5af0;
+}
+
+.btn-follow:hover {
+  background: #7f5af0;
+  color: white;
+  box-shadow: 0 6px 20px #7f5af0;
+}
+
+/* Icons inside buttons */
+.btn-card i {
+  font-size: 1.2rem;
+}
+
+/* Modal styling */
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: rgba(31, 31, 31, 0.85);
+  border-radius: 15px;
+  width: 350px;
+  max-width: 90vw;
+  padding: 2rem;
+  box-shadow: 0 0 40px #c2b1f5;
+  color: #eee;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+/* Active modal state */
+.modal.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Modal header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #7f5af0;
+  padding-bottom: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #7f5af0;
+}
+
+/* Close icon */
+.close {
+  cursor: pointer;
+  color: #bbb;
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.close:hover {
+  color: #ff6f91;
+}
+
+/* Modal content */
+.modal > div h3 {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #ddd;
+  text-align: center;
+}
+
+/* Icon container */
+.icon-container {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+/* Each social icon */
+.icon {
+  width: 48px;
+  height: 48px;
+  background: #292929;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #bbb;
+  font-size: 1.4rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px transparent;
+}
+
+.icon:hover {
+  color: white;
+  box-shadow: 0 0 10px #7f5af0, 0 0 20px #7f5af0;
+  background: #7f5af0;
+}
+
+/* Different brand colors on hover */
+#facebook:hover {
+  background: #3b5998;
+  box-shadow: 0 0 15px #3b5998;
+  color: white;
+}
+
+#instagram:hover {
+  background: #e4405f;
+  box-shadow: 0 0 15px #e4405f;
+  color: white;
+}
+
+#whatsapp:hover {
+  background: #25d366;
+  box-shadow: 0 0 15px #25d366;
+  color: white;
+}
+
+#telegram:hover {
+  background: #0088cc;
+  box-shadow: 0 0 15px #0088cc;
+  color: white;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 15, 15, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 90;
+}
+
+.overlay.overlayactive {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #323232dd;
+  color: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  font-weight: 600;
+  z-index: 10000;
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
