@@ -8,7 +8,7 @@ const userInfoContainer = document.querySelector(".user-info-container");
 
 //initially
 let currentTab = userTab;
-const API_KEY = "242013de795b24bbf8f98b2d95b9a45c";
+const API_KEY = "YOUR_API_KEY_HERE";
 currentTab.classList.add("current-tab");
 getfromSessionStorage();
 
